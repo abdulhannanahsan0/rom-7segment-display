@@ -1,0 +1,28 @@
+name: Layout and logic checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: ROM image matches the segment table
+        run: python3 tools/make_rom.py --check
+
+      - name: Place, route and re-extract the breadboard netlist
+        working-directory: guide
+        run: python3 gen_layout.py
+
+      - name: Simulate every digit on the displays
+        working-directory: guide
+        run: node test.js
