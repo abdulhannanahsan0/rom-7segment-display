@@ -1,25 +1,25 @@
-<div align="center">
-
 # ROM-Based 4-Digit 7-Segment Display
 
-**A multiplexed 4-digit display that uses an EEPROM lookup table as its BCD-to-7-segment decoder, with no decoder chips at all.**
-
 [![Checks](https://github.com/abdulhannanahsan0/rom-7segment-display/actions/workflows/test.yml/badge.svg)](https://github.com/abdulhannanahsan0/rom-7segment-display/actions/workflows/test.yml)
-![Chips](https://img.shields.io/badge/chips-9-1f2937)
-![Digit checks](https://img.shields.io/badge/digit%20checks-28%2F28-2ea44f)
-![License](https://img.shields.io/badge/license-MIT-blue)
 
-<img src="docs/guide-3d.png" alt="3D build guide showing the display on three trainer breadboard strips" width="900">
+A multiplexed four-digit display that uses an EEPROM lookup table in place of a BCD-to-7-segment decoder chip such as the 74LS47. It was the open-ended lab for EE-221 Digital Logic Design at NUST, designed in December 2026 with Abdul Rehman (Group 2). The layout and logic were verified in simulation first, and the circuit was then built and run on the lab trainer on 8 December 2026.
 
-<sub>Open-ended lab (EE-221 Digital Logic Design, NUST). The interactive 3D guide routes every wire and simulates the circuit live.</sub>
+<img src="docs/guide-3d.png" alt="3D build guide showing the display on three trainer breadboard strips" width="100%">
 
-</div>
+The interactive 3D guide routes every wire and simulates the circuit live.
 
----
+## Built on the lab trainer
+
+| | | |
+|---|---|---|
+| <img src="docs/img/trainer-top.jpg" alt="The display circuit on the lab trainer showing 1209" width="100%"> | <img src="docs/img/trainer-front.jpg" alt="The display circuit showing 5823, front view" width="100%"> | <img src="docs/img/trainer-angle.jpg" alt="The display circuit showing 5823, side view" width="100%"> |
+| `1209` loaded from the data switches | `5823`, front | `5823`, from the side |
+
+The two pulser switches load two digits each from SW7–SW0 into the 74163 registers. Every digit on the displays is decoded by the AT28C256 lookup table; there is no 74LS47 on the board.
 
 ## The idea
 
-The usual way to drive a 7-segment display from BCD is a **74LS47/48 decoder**. Here the decoder is replaced by a **truth table stored in an AT28C256 EEPROM**: the BCD digit is the address, and the byte at that address is the segment pattern.
+The usual way to drive a 7-segment display from BCD is a 74LS47/48 decoder. Here that decoder is replaced by a truth table stored in an AT28C256 EEPROM: the BCD digit is the address, and the byte at that address is the segment pattern. (A 74LS139 2-to-4 decoder is still used, but only to select which display is lit.)
 
 | BCD (address) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10–15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -65,6 +65,7 @@ All three run in CI on every push.
 ├── bcd7seg_rom.bin / .hex   ROM image (32 KB) for the AT28C256
 ├── tools/make_rom.py        generates and checks the image from the segment table
 ├── PROTEUS.md               complete schematic as a net-label table, plus a test procedure
+├── docs/img/                photos of the circuit built on the lab trainer
 └── guide/
     ├── oel-guide.html       interactive 3D build guide (single file, works offline)
     ├── gen_layout.py        netlist, placement, routing and re-extraction
@@ -96,9 +97,9 @@ To build it, program `bcd7seg_rom.bin` into an AT28C256 with any EEPROM programm
 | 4 | common-cathode 7-segment | display |
 | 7 | 1 kΩ | segment current limit |
 
-## Credits
+## Tools and credits
 
-Designed and built with **Abdul Rehman** (Group 2) for the EE-221 open-ended lab at NUST.
+Designed with Abdul Rehman (Group 2) for the EE-221 open-ended lab at NUST. Schematic and simulation in Proteus. The ROM generator, the layout router and the 3D guide are Python and JavaScript; three.js is bundled under its own licence (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## License
 
