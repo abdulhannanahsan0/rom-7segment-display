@@ -15,6 +15,10 @@ The interactive 3D guide routes every wire and simulates the circuit live.
 | <img src="docs/img/trainer-top.jpg" alt="The display circuit on the lab trainer showing 1209" width="100%"> | <img src="docs/img/trainer-front.jpg" alt="The display circuit showing 5823, front view" width="100%"> | <img src="docs/img/trainer-angle.jpg" alt="The display circuit showing 5823, side view" width="100%"> |
 | `1209` loaded from the data switches | `5823`, front | `5823`, from the side |
 
+<img src="docs/img/demo.gif" alt="New digits loaded from the data switches appear on the four displays" width="320">
+
+New digits set on the data switches and loaded with the pulsers. Full clips, no sound: [loading digits, 37 s](docs/img/demo-1.mp4) · [loading digits, 91 s](docs/img/demo-2.mp4)
+
 The two pulser switches load two digits each from SW7–SW0 into the 74163 registers. Every digit on the displays is decoded by the AT28C256 lookup table; there is no 74LS47 on the board.
 
 ## The idea
@@ -65,7 +69,7 @@ All three run in CI on every push.
 ├── bcd7seg_rom.bin / .hex   ROM image (32 KB) for the AT28C256
 ├── tools/make_rom.py        generates and checks the image from the segment table
 ├── PROTEUS.md               complete schematic as a net-label table, plus a test procedure
-├── docs/img/                photos of the circuit built on the lab trainer
+├── docs/img/                photos and video clips of the circuit built on the lab trainer
 └── guide/
     ├── oel-guide.html       interactive 3D build guide (single file, works offline)
     ├── gen_layout.py        netlist, placement, routing and re-extraction
