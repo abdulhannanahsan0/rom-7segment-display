@@ -2,7 +2,7 @@
 
 [![Checks](https://github.com/abdulhannanahsan0/rom-7segment-display/actions/workflows/test.yml/badge.svg)](https://github.com/abdulhannanahsan0/rom-7segment-display/actions/workflows/test.yml)
 
-A multiplexed four-digit display that uses an EEPROM lookup table in place of a BCD-to-7-segment decoder chip such as the 74LS47. It was the open-ended lab for EE-221 Digital Logic Design at NUST, designed in December 2026 with Abdul Rehman (Group 2). The layout and logic were verified in simulation first, and the circuit was then built and run on the lab trainer on 8 December 2026.
+A multiplexed four-digit display that uses an EEPROM lookup table in place of a BCD-to-7-segment decoder chip such as the 74LS47. It was the open-ended lab for EE-221 Digital Logic Design at NUST, designed in December 2026 with Abdul Rehman ([@abd-952007](https://github.com/abd-952007)), Group 2. The layout and logic were verified in simulation first, and the circuit was then built and run on the lab trainer on 8 December 2026.
 
 <img src="docs/guide-3d.png" alt="3D build guide showing the display on three trainer breadboard strips" width="100%">
 
@@ -103,7 +103,7 @@ To build it, program `bcd7seg_rom.bin` into an AT28C256 with any EEPROM programm
 
 ## Tools and credits
 
-Designed with Abdul Rehman (Group 2) for the EE-221 open-ended lab at NUST. Schematic and simulation in Proteus. The ROM generator, the layout router and the 3D guide are Python and JavaScript; three.js is bundled under its own licence (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+Designed with Abdul Rehman ([@abd-952007](https://github.com/abd-952007)), Group 2, for the EE-221 open-ended lab at NUST. Schematic and simulation in Proteus. The ROM generator, the layout router and the 3D guide are Python and JavaScript; three.js is bundled under its own licence (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## License
 
